@@ -21,7 +21,8 @@ From environment
 * `PROC_MOUNTINFO_PID`: PID used to read mountinfo for IO device mountpoints (default to the acadock-monitoring PID). Set it to 1 with `PROC_DIR=/host/proc` to use the host/root mount namespace from a container.
 * `CONTAINER_INTERFACE_NAME` sets the interface to monitor inside each Docker container (defaults to `eth0`). Chef deployments set it through the `node["acadock"]["container_interface_name"]` attribute.
 * `DEBUG`: output of debugging information (default "false", switch to "true" to enable)
-* `HTTP_USERNAME` and `HTTP_PASSWORD`: enable HTTP basic authentication with one password
+* `HTTP_USERNAME`: required; the service panics if it is empty
+* `HTTP_PASSWORD`: primary HTTP basic authentication password
 * `HTTP_PASSWORDS`: optional comma-separated additional passwords for the configured `HTTP_USERNAME`
 
 ## Docker

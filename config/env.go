@@ -47,6 +47,9 @@ func init() {
 			_ = os.Setenv(k, v)
 		}
 	}
+	if ENV["HTTP_USERNAME"] == "" {
+		panic("HTTP_USERNAME must not be empty")
+	}
 	if ENV["HTTP_PASSWORDS"] != "" {
 		for password := range strings.SplitSeq(ENV["HTTP_PASSWORDS"], ",") {
 			password = strings.TrimSpace(password)
