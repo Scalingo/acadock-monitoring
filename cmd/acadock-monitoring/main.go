@@ -82,13 +82,7 @@ func main() {
 	globalRouter := mux.NewRouter()
 	r := handlers.NewRouter(log)
 	r.Use(handlers.AuthMiddleware(func(user, password string) bool {
-		if user != config.ENV["HTTP_USERNAME"] {
-			return false
-		}
-		if password == config.ENV["HTTP_PASSWORD"] && config.ENV["HTTP_PASSWORD"] != "" {
-			return true
-		}
-		return slices.Contains(config.HTTPPasswords, password)
+		return user == config.ENV["HTTP_USERNAME"] && slices.Contains(config.HTTPPasswords, password)
 	}))
 	r.Use(handlers.ErrorMiddleware)
 

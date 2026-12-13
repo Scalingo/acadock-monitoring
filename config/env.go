@@ -25,7 +25,6 @@ var ENV = map[string]string{
 	"QUEUE_LENGTH_POINTS_PER_SAMPLE": "5",
 	"QUEUE_LENGTH_ELEMENTS_NEEDED":   "6",
 	"HTTP_USERNAME":                  "",
-	"HTTP_PASSWORD":                  "",
 	"HTTP_PASSWORDS":                 "",
 }
 

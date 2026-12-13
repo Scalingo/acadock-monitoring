@@ -22,7 +22,6 @@ From environment
 * `CONTAINER_INTERFACE_NAME` sets the interface to monitor inside each Docker container (defaults to `eth0`). Chef deployments set it through the `node["acadock"]["container_interface_name"]` attribute.
 * `DEBUG`: output of debugging information (default "false", switch to "true" to enable)
 * `HTTP_USERNAME`: required; the service panics if it is empty
-* `HTTP_PASSWORD`: primary HTTP basic authentication password
 * `HTTP_PASSWORDS`: required comma-separated passwords for the configured `HTTP_USERNAME`; the service panics if it is empty
 
 ## Docker
