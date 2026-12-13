@@ -47,17 +47,20 @@ func init() {
 			_ = os.Setenv(k, v)
 		}
 	}
+
 	if ENV["HTTP_USERNAME"] == "" {
 		panic("HTTP_USERNAME must not be empty")
 	}
-	if ENV["HTTP_PASSWORDS"] != "" {
-		for password := range strings.SplitSeq(ENV["HTTP_PASSWORDS"], ",") {
-			password = strings.TrimSpace(password)
-			if password == "" {
-				panic("HTTP_PASSWORDS must not contain empty passwords")
-			}
-			HTTPPasswords = append(HTTPPasswords, password)
+
+	for password := range strings.SplitSeq(ENV["HTTP_PASSWORDS"], ",") {
+		password = strings.TrimSpace(password)
+		if password == "" {
+			panic("HTTP_PASSWORDS must not contain empty passwords")
 		}
+		HTTPPasswords = append(HTTPPasswords, password)
+	}
+	if len(HTTPPasswords) == 0 {
+		panic("HTTP_PASSWORDS must contain at least one password")
 	}
 
 	if ENV["DEBUG"] == "1" || ENV["DEBUG"] == "true" {

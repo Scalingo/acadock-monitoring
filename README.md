@@ -23,7 +23,7 @@ From environment
 * `DEBUG`: output of debugging information (default "false", switch to "true" to enable)
 * `HTTP_USERNAME`: required; the service panics if it is empty
 * `HTTP_PASSWORD`: primary HTTP basic authentication password
-* `HTTP_PASSWORDS`: optional comma-separated additional passwords for the configured `HTTP_USERNAME`
+* `HTTP_PASSWORDS`: required comma-separated passwords for the configured `HTTP_USERNAME`; the service panics if it is empty
 
 ## Docker
 

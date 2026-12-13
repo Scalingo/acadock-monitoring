@@ -16,3 +16,14 @@ services:
     privileged: true
     pid: host
     network_mode: host
+
+  test:
+    build: .
+    volumes:
+      - ./:/go/src/github.com/Scalingo/acadock-monitoring
+      - ./_dev/go-cache:/root/.cache
+    env_file:
+      - .env
+      - .env.test
+    stop_signal: SIGKILL
+    command: "tail -F /dev/null"
