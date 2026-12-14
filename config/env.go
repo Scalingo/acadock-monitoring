@@ -3,6 +3,7 @@ package config
 import (
 	"os"
 	"strconv"
+	"strings"
 	"time"
 
 	"github.com/containerd/cgroups/v3"
@@ -24,10 +25,11 @@ var ENV = map[string]string{
 	"QUEUE_LENGTH_POINTS_PER_SAMPLE": "5",
 	"QUEUE_LENGTH_ELEMENTS_NEEDED":   "6",
 	"HTTP_USERNAME":                  "",
-	"HTTP_PASSWORD":                  "",
+	"HTTP_PASSWORDS":                 "",
 }
 
 var (
+	HTTPPasswords               []string
 	RefreshTime                 time.Duration
 	Debug                       bool
 	QueueLengthSamplingInterval time.Duration
@@ -43,6 +45,21 @@ func init() {
 		} else {
 			_ = os.Setenv(k, v)
 		}
+	}
+
+	if ENV["HTTP_USERNAME"] == "" {
+		panic("HTTP_USERNAME must not be empty")
+	}
+
+	for password := range strings.SplitSeq(ENV["HTTP_PASSWORDS"], ",") {
+		password = strings.TrimSpace(password)
+		if password == "" {
+			panic("HTTP_PASSWORDS must not contain empty passwords")
+		}
+		HTTPPasswords = append(HTTPPasswords, password)
+	}
+	if len(HTTPPasswords) == 0 {
+		panic("HTTP_PASSWORDS must contain at least one password")
 	}
 
 	if ENV["DEBUG"] == "1" || ENV["DEBUG"] == "true" {
@@ -78,11 +95,12 @@ func init() {
 }
 
 func CgroupPath(cgroup string, id string) string {
-	if ENV["CGROUP_SOURCE"] == "docker" {
+	switch ENV["CGROUP_SOURCE"] {
+	case "docker":
 		return ENV["CGROUP_DIR"] + "/" + cgroup + "/docker/" + id
-	} else if ENV["CGROUP_SOURCE"] == "systemd" {
+	case "systemd":
 		return ENV["CGROUP_DIR"] + "/" + cgroup + "/system.slice/docker-" + id + ".scope"
-	} else {
+	default:
 		panic("unknown cgroup source" + ENV["CGROUP_SOURCE"])
 	}
 }

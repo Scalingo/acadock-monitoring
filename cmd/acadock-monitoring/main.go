@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"net/http/pprof"
 	"os"
+	"slices"
 	"strconv"
 
 	"github.com/gorilla/mux"
@@ -80,11 +81,9 @@ func main() {
 
 	globalRouter := mux.NewRouter()
 	r := handlers.NewRouter(log)
-	if config.ENV["HTTP_USERNAME"] != "" && config.ENV["HTTP_PASSWORD"] != "" {
-		r.Use(handlers.AuthMiddleware(func(user, password string) bool {
-			return user == config.ENV["HTTP_USERNAME"] && password == config.ENV["HTTP_PASSWORD"]
-		}))
-	}
+	r.Use(handlers.AuthMiddleware(func(user, password string) bool {
+		return user == config.ENV["HTTP_USERNAME"] && slices.Contains(config.HTTPPasswords, password)
+	}))
 	r.Use(handlers.ErrorMiddleware)
 
 	r.HandleFunc("/containers/{id}/mem", controller.ContainerMemUsageHandler).Methods("GET")

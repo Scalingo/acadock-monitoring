@@ -1,4 +1,20 @@
-/dist
+/_dev/go-cache
+# Service binary
 /acadock-monitoring
 cmd/acadock-monitoring/acadock-monitoring
+/dist/*
+
+
+# IDE
 .idea/
+
+# MacOS files
+.DS_Store
+.foreman
+
+# Ignore tests binaries
+*.test
+# But take CI env file
+!.env.test
+# environment variables with secrets
+.env*.local
