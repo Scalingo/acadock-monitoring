@@ -2,7 +2,10 @@
 
 ## To Be Released
 
+## v2.2.0 - 2026-12-14
+
 * feat(net): Configure the monitored container interface with `CONTAINER_INTERFACE_NAME`
+* feat: add support for multiple passwords
 
 ## v2.1.1 - 2026-09-09
 
